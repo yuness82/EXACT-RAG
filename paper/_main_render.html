@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 0.75in; }
+body { font-family: "Times New Roman", Georgia, serif; color: #111827; line-height: 1.42; font-size: 10.5pt; max-width: 7.2in; margin: 0 auto; }
+h1 { font-size: 16pt; text-align: center; margin-bottom: 4pt; }
+.authors { text-align: center; font-size: 10pt; color: #374151; margin-bottom: 14pt; }
+h2 { font-size: 12pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 2pt; margin-top: 14pt; }
+h3 { font-size: 10.5pt; margin-top: 10pt; }
+.abstract { background: #f8fafc; border-left: 3px solid #0f766e; padding: 8pt 12pt; margin-bottom: 10pt; font-size: 9.8pt; }
+table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 8.8pt; }
+th, td { border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 4pt 5pt; text-align: center; }
+th { background: #f1f5f9; font-weight: bold; }
+td:first-child, th:first-child { text-align: left; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 1px solid #e2e8f0; }
+figcaption { font-size: 8.8pt; color: #374151; margin-top: 4pt; }
+pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 8pt; font-size: 8.5pt; overflow-x: auto; }
+.eq { text-align: center; margin: 8pt 0; font-style: italic; }
+</style></head><body>
+<h1>EXACT-RAG: Exception-Aware Multi-Agent Retrieval-Augmented Generation Through Defeasibility-Driven Evidence Acquisition</h1>
+<div class="authors">EXACT-RAG Research Engineering Team &bull; December 2026</div>
+
+<div class="abstract">
+<strong>Abstract.</strong> Conventional Retrieval-Augmented Generation (RAG) systems optimize retrieval for topical and semantic relevance to a user query. In rule-governed domains, high-confidence retrieved passages frequently state a general (<i>prima facie</i>) rule while omitting separate exceptions, restrictive clauses, temporal expirations, or superseding amendments. We present <strong>EXACT-RAG</strong>, an exception-aware multi-agent RAG framework built around <i>defeasibility-driven evidence acquisition</i>. A Defeater Discovery Agent transforms candidate rules into typed Defeasibility Obligations, and a central Defeasibility-Obligation Controller prioritizes unresolved obligations via <i>Priority(O<sub>i</sub>) = (Risk &times; EIG) / Cost</i>, dispatching specialized agents (Exception Hunter, Applicability Verifier, Counterexample Agent, Precedence Resolver) in a stateful LangGraph workflow. On a reproducible bilingual (English/Persian) benchmark (<code>sample_bilingual_v1</code>, <i>n</i>=10, deterministic offline mode), EXACT-RAG reduces False Positive Answer Rate from 0.600 (single-pass and debate baselines) and 0.400 (Standard Multi-Agent) to 0.000, while improving Applicability Accuracy from 0.100&ndash;0.300 to 0.500 and Answer Accuracy from 0.460&ndash;0.580 to 0.700 (<i>p</i>=0.104 paired <i>t</i>-test; <i>p</i>=0.219 Wilcoxon). Ablation confirms that removing Defeater Discovery collapses Applicability Accuracy to 0.100 and restores a 0.600 false-positive rate.
+</div>
+
+<p><strong>Keywords:</strong> Retrieval-Augmented Generation, Agentic RAG, Multi-Agent Systems, Evidence Acquisition, Defeasible Reasoning, Exception Detection, Counterevidence Retrieval, Information Retrieval.</p>
+
+<h2>1. Introduction</h2>
+<p>Retrieval-Augmented Generation (RAG) grounds Large Language Model (LLM) outputs in external corpora (Lewis et al., 2020). However, conventional and reflective RAG pipelines share a structural limitation: they equate <i>semantic relevance</i> with <i>evidential validity</i>. In policy, legal, and compliance domains, general rules are inherently defeasible (Pollock, 1987; Prakken &amp; Sartor, 2015) and can be invalidated by separate exception clauses, expired dates, scope mismatches, or superseding amendments. EXACT-RAG operationalizes defeasibility verification as a budget-bounded multi-agent evidence acquisition loop.</p>
+
+<h2>2. Related Work</h2>
+<p>Dense and sparse retrieval (Lewis et al., 2020; Robertson &amp; Zaragoza, 2009; Chen et al., 2024) improve topical recall. Reflective and corrective methods—Self-RAG (Asai et al., 2024), CRAG (Yan et al., 2024), Adaptive-RAG (Jeong et al., 2024), and FLARE (Jiang et al., 2023)—trigger extra retrieval only when relevance or token confidence is low. GraphRAG (Edge et al., 2024) targets global summarization, while Multi-Agent Debate (Du et al., 2024) critiques answers without targeted corpus exception hunting. EXACT-RAG triggers defeater obligations on every high-confidence candidate rule.</p>
+
+<h2>3. Problem Formulation &amp; Architecture</h2>
+<p>Given query <i>q</i>, case facts <i>F<sub>q</sub></i>, and corpus <i>D</i>, each retrieved rule <i>r</i> spawns obligations <i>O<sub>i</sub></i> across eight types (<code>EXCEPTION_EXISTS</code>, <code>APPLICABILITY_RESTRICTED</code>, <code>TEMPORAL_INVALIDITY</code>, <code>SUPERSEDED_RULE</code>, <code>CONTRADICTORY_EVIDENCE</code>, <code>MISSING_PREREQUISITE</code>, <code>SCOPE_MISMATCH</code>, <code>AUTHORITY_CONFLICT</code>).</p>
+<div class="eq">Priority(O<sub>i</sub>) = (&rho;<sub>i</sub> &times; g<sub>i</sub> &times; (1 + 0.5|Q<sub>i</sub>|)<sup>&minus;1</sup>) / max(0.1, c<sub>i</sub>)</div>
+
+<figure>
+<img src="file:///C:/Users/Administrator/Documents/agentic/hw_1/exact-rag/paper/figures/architecture_diagram.png" alt="Architecture">
+<figcaption>Figure 1: EXACT-RAG LangGraph architecture and Defeasibility-Obligation Controller loop.</figcaption>
+</figure>
+
+<h2>4. Experimental Setup &amp; Benchmark</h2>
+<p>Experiments ran on Python 3.13.17 (LangGraph 1.3.5, Qdrant Client 1.20.1 in-memory, <code>rank-bm25</code> 0.2.2, SciPy 1.18.1) with deterministic offline configuration (<code>llm_provider="mock"</code>, <code>local_tfidf</code> 384-d embeddings, <code>heuristic_overlap</code> reranker, seed=42, <i>I</i><sub>max</sub>=6, <i>R</i><sub>max</sub>=18) on <code>sample_bilingual_v1</code> (9 English/Persian documents, 10 cases across 10 defeasibility categories).</p>
+
+<h2>5. Experimental Results</h2>
+<table>
+<caption><strong>Table 1:</strong> Quantitative comparison on <code>sample_bilingual_v1</code> (<i>n</i>=10, seed=42).</caption>
+<thead><tr><th>Method</th><th>Rec@8</th><th>Prec@8</th><th>AppAcc</th><th>FPR</th><th>AnsAcc</th><th>Calls</th><th>Lat (ms)</th></tr></thead>
+<tbody><tr><td>Naive RAG</td><td>0.900</td><td>0.325</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.7</td></tr><tr><td>Hybrid RAG</td><td>0.900</td><td>0.315</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.5</td></tr><tr><td>Hybrid + Rerank</td><td>0.900</td><td>0.315</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.8</td></tr><tr><td>Self-RAG-inspired</td><td>0.900</td><td>0.315</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.8</td></tr><tr><td>CRAG-inspired</td><td>0.900</td><td>0.315</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.8</td></tr><tr><td>Standard Multi-Agent</td><td>0.900</td><td>0.315</td><td>0.300</td><td>0.400</td><td>0.580</td><td>1.0</td><td>0.9</td></tr><tr><td>Multi-Agent Debate</td><td>0.900</td><td>0.315</td><td>0.100</td><td>0.600</td><td>0.460</td><td>1.0</td><td>0.8</td></tr><tr><td><b>EXACT-RAG (Ours)</b></td><td>0.900</td><td>0.199</td><td>0.500</td><td>0.000</td><td>0.700</td><td>4.2</td><td>11.9</td></tr></tbody>
+</table>
+
+<figure>
+<img src="file:///C:/Users/Administrator/Documents/agentic/hw_1/exact-rag/paper/figures/baseline_comparison.png" alt="Baseline Comparison">
+<figcaption>Figure 2: Applicability Accuracy, Answer Accuracy, and False Positive Rate across all eight methods.</figcaption>
+</figure>
+
+<h2>6. Ablation Study &amp; Discussion</h2>
+<table>
+<caption><strong>Table 2:</strong> Component ablation study on <code>sample_bilingual_v1</code> (<i>n</i>=10, seed=42).</caption>
+<thead><tr><th>Configuration</th><th>AppAcc</th><th>FPR</th><th>DefResRate</th><th>UnresRate</th><th>AnsAcc</th><th>Calls</th><th>Lat (ms)</th></tr></thead>
+<tbody><tr><td>Full EXACT-RAG</td><td>0.500</td><td>0.000</td><td>0.125</td><td>0.600</td><td>0.700</td><td>4.2</td><td>11.9</td></tr><tr><td>w/o Defeater Discovery</td><td>0.100</td><td>0.600</td><td>0.000</td><td>0.000</td><td>0.460</td><td>2.0</td><td>4.8</td></tr><tr><td>w/o Exception Hunter</td><td>0.600</td><td>0.000</td><td>0.200</td><td>0.500</td><td>0.760</td><td>2.0</td><td>9.4</td></tr><tr><td>w/o Applicability Verifier</td><td>0.500</td><td>0.000</td><td>0.100</td><td>0.633</td><td>0.700</td><td>4.2</td><td>10.8</td></tr><tr><td>w/o Counterexample Agent</td><td>0.500</td><td>0.000</td><td>0.125</td><td>0.600</td><td>0.700</td><td>4.2</td><td>10.9</td></tr><tr><td>w/o Precedence Resolver</td><td>0.500</td><td>0.000</td><td>0.125</td><td>0.600</td><td>0.700</td><td>4.2</td><td>11.5</td></tr><tr><td>w/o Risk Prioritization (FIFO)</td><td>0.600</td><td>0.000</td><td>0.267</td><td>0.525</td><td>0.760</td><td>6.0</td><td>20.1</td></tr></tbody>
+</table>
+
+<figure>
+<img src="file:///C:/Users/Administrator/Documents/agentic/hw_1/exact-rag/paper/figures/ablation_study.png" alt="Ablation Study">
+<figcaption>Figure 3: Ablation impact on reliability (a) and retrieval/latency overhead (b).</figcaption>
+</figure>
+
+<p>Removing Defeater Discovery collapses AppAcc to 0.100 and restores FPR to 0.600. Risk-aware prioritization cuts latency nearly in half compared to FIFO (11.9 ms vs. 20.1 ms), though FIFO achieved 0.600 AppAcc by executing more retrieval calls (6.0 vs. 4.2). Under <i>I</i><sub>max</sub>=6, 60% of obligations remain unresolved, causing conservative <code>INSUFFICIENT_EVIDENCE</code> predictions that eliminate false positives (FPR=0.000).</p>
+
+<h2>7. Limitations &amp; Conclusion</h2>
+<p>Current limitations include deterministic offline mock inference in the benchmark, small sample size (<i>n</i>=10, <i>p</i>=0.104), and rule-extraction heuristics. Future work will benchmark live open-weight LLMs and <code>BAAI/bge-m3</code> on 100+ human-annotated cases.</p>
+
+<h2>References</h2>
+<ol style="font-size:8.5pt;">
+<li>P. Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks," <i>NeurIPS</i>, vol. 33, pp. 9459–9474, 2020.</li>
+<li>S. E. Robertson and H. Zaragoza, "The Probabilistic Relevance Framework: BM25 and Beyond," <i>Found. Trends Inf. Retr.</i>, 3(4):333–389, 2009.</li>
+<li>A. Asai et al., "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection," <i>ICLR</i>, 2024.</li>
+<li>S.-Q. Yan et al., "Corrective Retrieval Augmented Generation," <i>arXiv:2401.15884</i>, 2024.</li>
+<li>S. Jeong et al., "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity," <i>NAACL</i>, 2024.</li>
+<li>Y. Du et al., "Improving Factuality and Reasoning in Language Models through Multiagent Debate," <i>ICML</i>, 2024.</li>
+<li>D. Edge et al., "From Local to Global: A Graph RAG Approach to Query-Focused Summarization," <i>arXiv:2404.16130</i>, 2024.</li>
+<li>Z. Jiang et al., "Active Retrieval Augmented Generation," <i>EMNLP</i>, 2023.</li>
+<li>J. Chen et al., "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation," <i>ACL Findings</i>, 2024.</li>
+<li>J. L. Pollock, "Defeasible Reasoning," <i>Cognitive Science</i>, 11(4):481–518, 1987.</li>
+<li>H. Prakken and G. Sartor, "Law and Logic: A Review from an Argumentation Perspective," <i>Artificial Intelligence</i>, 227:214–245, 2015.</li>
+</ol>
+</body></html>

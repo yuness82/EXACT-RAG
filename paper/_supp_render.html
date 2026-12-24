@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+@page { size: letter; margin: 0.75in; }
+body { font-family: "Times New Roman", Georgia, serif; color: #111827; line-height: 1.42; font-size: 10.5pt; max-width: 7.2in; margin: 0 auto; }
+h1 { font-size: 16pt; text-align: center; margin-bottom: 4pt; }
+.authors { text-align: center; font-size: 10pt; color: #374151; margin-bottom: 14pt; }
+h2 { font-size: 12pt; border-bottom: 1px solid #cbd5e1; padding-bottom: 2pt; margin-top: 14pt; }
+h3 { font-size: 10.5pt; margin-top: 10pt; }
+.abstract { background: #f8fafc; border-left: 3px solid #0f766e; padding: 8pt 12pt; margin-bottom: 10pt; font-size: 9.8pt; }
+table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 8.8pt; }
+th, td { border-top: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; padding: 4pt 5pt; text-align: center; }
+th { background: #f1f5f9; font-weight: bold; }
+td:first-child, th:first-child { text-align: left; }
+figure { margin: 12pt 0; text-align: center; page-break-inside: avoid; }
+figure img { max-width: 100%; height: auto; border: 1px solid #e2e8f0; }
+figcaption { font-size: 8.8pt; color: #374151; margin-top: 4pt; }
+pre { background: #f8fafc; border: 1px solid #e2e8f0; padding: 8pt; font-size: 8.5pt; overflow-x: auto; }
+.eq { text-align: center; margin: 8pt 0; font-style: italic; }
+</style></head><body>
+<h1>EXACT-RAG: Supplementary Materials</h1>
+<div class="authors">Algorithm Pseudocode, Data Schemas, Statistical Tests, and Reproducibility Details</div>
+
+<h2>A. Paired Statistical Tests (Applicability Accuracy)</h2>
+<p>Paired two-sided <i>t</i>-tests and Wilcoxon signed-rank tests comparing EXACT-RAG against all baselines and ablations on <code>sample_bilingual_v1</code> (<i>n</i>=10, seed=42):</p>
+<pre>{
+  "exact_rag_vs_naive_rag": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_hybrid_rag": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_hybrid_rerank": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_self_rag_inspired": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_crag_inspired": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_standard_multi_agent": {
+    "p_value_ttest": 0.34344,
+    "p_value_wilcoxon": 0.625
+  },
+  "exact_rag_vs_multi_agent_debate": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_ablation_no_defeater": {
+    "p_value_ttest": 0.10389,
+    "p_value_wilcoxon": 0.21875
+  },
+  "exact_rag_vs_ablation_no_exception_hunter": {
+    "p_value_ttest": 0.34344,
+    "p_value_wilcoxon": 1.0
+  },
+  "exact_rag_vs_ablation_no_applicability": {
+    "p_value_ttest": 1.0,
+    "p_value_wilcoxon": 1.0
+  },
+  "exact_rag_vs_ablation_no_counterexample": {
+    "p_value_ttest": 1.0,
+    "p_value_wilcoxon": 1.0
+  },
+  "exact_rag_vs_ablation_no_precedence": {
+    "p_value_ttest": 1.0,
+    "p_value_wilcoxon": 1.0
+  },
+  "exact_rag_vs_ablation_no_risk_priority": {
+    "p_value_ttest": 0.34344,
+    "p_value_wilcoxon": 1.0
+  }
+}</pre>
+
+<h2>B. Defeasibility-Obligation State Machine</h2>
+<p>Every obligation transitions strictly through <code>UNRESOLVED &rarr; SEARCHING &rarr; {SUPPORTED, DEFEATED, INCONCLUSIVE, NOT_APPLICABLE}</code> with append-only timestamped transition history.</p>
+
+<h2>C. Reproducibility Commands</h2>
+<pre>cd exact-rag/backend
+.venv/Scripts/python.exe -m pytest tests/test_exact_rag.py -v
+cd ..
+backend/.venv/Scripts/python.exe benchmark/experiments/run_benchmark.py --dataset sample_bilingual_v1 --seed 42 --include-ablations</pre>
+</body></html>

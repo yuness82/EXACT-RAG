@@ -1,0 +1,4 @@
+# Optional heavy ML dependencies for local BGE-M3 and BGE-Reranker inference
+sentence-transformers>=3.2.0
+torch>=2.3.0
+transformers>=4.45.0

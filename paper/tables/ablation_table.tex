@@ -1,0 +1,18 @@
+\begin{table*}[t]
+\centering
+\caption{Ablation study on \texttt{sample\_bilingual\_v1} ($n=10$, seed $=42$).}
+\label{tab:ablation_results}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Configuration} & \textbf{AppAcc}$\uparrow$ & \textbf{FPR}$\downarrow$ & \textbf{DefResRate}$\uparrow$ & \textbf{UnresRate}$\downarrow$ & \textbf{AnsAcc}$\uparrow$ & \textbf{Calls} & \textbf{Lat (ms)} \\
+\midrule
+Full EXACT-RAG & 0.500 & 0.000 & 0.125 & 0.600 & 0.700 & 4.2 & 11.9 \\
+w/o Defeater Discovery & 0.100 & 0.600 & 0.000 & 0.000 & 0.460 & 2.0 & 4.8 \\
+w/o Exception Hunter & 0.600 & 0.000 & 0.200 & 0.500 & 0.760 & 2.0 & 9.4 \\
+w/o Applicability Verifier & 0.500 & 0.000 & 0.100 & 0.633 & 0.700 & 4.2 & 10.8 \\
+w/o Counterexample Agent & 0.500 & 0.000 & 0.125 & 0.600 & 0.700 & 4.2 & 10.9 \\
+w/o Precedence Resolver & 0.500 & 0.000 & 0.125 & 0.600 & 0.700 & 4.2 & 11.5 \\
+w/o Risk Prioritization (FIFO) & 0.600 & 0.000 & 0.267 & 0.525 & 0.760 & 6.0 & 20.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

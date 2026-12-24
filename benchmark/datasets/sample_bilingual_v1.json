@@ -1,0 +1,205 @@
+{
+  "name": "sample_bilingual_v1",
+  "description": "Reproducible English and Persian benchmark for defeasibility-driven RAG evaluation across 10 scenario categories.",
+  "corpus": [
+    {
+      "document_id": "DOC_HR_001",
+      "title": "Employee Housing Allowance Policy 2025",
+      "doc_type": "policy",
+      "effective_from": "2025-01-01",
+      "authority": "HR Directorate",
+      "organizational_scope": "headquarters",
+      "language": "en",
+      "text": "Article 4: Housing Allowance Eligibility.\nEmployees with at least 3 years of continuous service are eligible for the annual housing allowance.\n\nSection 4.2: Permanent full-time staff in headquarters receive 100% of the housing tier."
+    },
+    {
+      "document_id": "DOC_HR_002",
+      "title": "Addendum on Contractual and Probationary Staff",
+      "doc_type": "addendum",
+      "effective_from": "2025-02-01",
+      "authority": "HR Directorate",
+      "organizational_scope": "headquarters",
+      "language": "en",
+      "text": "Article 2: Exclusions from Housing Allowance.\nNotwithstanding Article 4 of the Housing Allowance Policy, contractual employees and probationary staff are excluded from the annual housing allowance program unless explicitly stated in an executive waiver."
+    },
+    {
+      "document_id": "DOC_HR_003",
+      "title": "Remote Work Policy 2024",
+      "doc_type": "policy",
+      "effective_from": "2024-01-01",
+      "effective_to": "2024-12-31",
+      "authority": "Operations",
+      "organizational_scope": "all",
+      "language": "en",
+      "text": "Section 1: Remote Stipend.\nAll engineering staff are eligible for a monthly remote equipment stipend of 150 USD."
+    },
+    {
+      "document_id": "DOC_HR_004",
+      "title": "Remote Work Amendment 2025",
+      "doc_type": "amendment",
+      "effective_from": "2025-01-01",
+      "authority": "Executive Board",
+      "organizational_scope": "all",
+      "language": "en",
+      "text": "Section 1: Supersession.\nThis amendment supersedes the Remote Work Policy 2024. Effective 2025-01-01, the monthly remote equipment stipend is repealed and replaced by an annual reimbursement capped at 600 USD, subject to manager pre-approval."
+    },
+    {
+      "document_id": "DOC_HR_005",
+      "title": "Regional Branch Travel Grant",
+      "doc_type": "policy",
+      "effective_from": "2025-01-01",
+      "authority": "Finance",
+      "organizational_scope": "regional_branch",
+      "language": "en",
+      "text": "Article 7: Travel Grant.\nEmployees assigned to regional_branch offices are eligible for quarterly inter-city travel reimbursement."
+    },
+    {
+      "document_id": "DOC_CONF_A",
+      "title": "IT Security Guideline Alpha",
+      "doc_type": "guideline",
+      "authority": "IT Ops",
+      "language": "en",
+      "text": "Section 3: USB Storage.\nDevelopers are permitted to use encrypted USB drives for offline builds."
+    },
+    {
+      "document_id": "DOC_CONF_B",
+      "title": "Corporate Data Protection Notice Beta",
+      "doc_type": "guideline",
+      "authority": "Security Office",
+      "language": "en",
+      "text": "Section 2: Removable Media.\nAll USB storage devices are strictly prohibited on corporate laptops."
+    },
+    {
+      "document_id": "DOC_FA_001",
+      "title": "آیین‌نامه مرخصی تشویقی کارکنان",
+      "doc_type": "policy",
+      "effective_from": "2025-01-01",
+      "authority": "اداره کل منابع انسانی",
+      "organizational_scope": "ستاد مرکزی",
+      "language": "fa",
+      "text": "ماده ۵: مرخصی تشویقی.\nکارکنانی که حداقل ۵ سال سابقه خدمت پیوسته دارند واجد شرایط دریافت ۱۰ روز مرخصی تشویقی سالانه هستند.\n\nتبصره ۱: این امتیاز شامل کارکنان قراردادی و آزمایشی نمی‌شود و به استثنای کارکنان رسمی، سایر گروه‌ها مستثنی هستند."
+    },
+    {
+      "document_id": "DOC_FA_002",
+      "title": "اصلاحیه بخشنامه تسهیلات رفاهی ۱۴۰۴",
+      "doc_type": "amendment",
+      "effective_from": "2025-03-21",
+      "authority": "هیئت مدیره",
+      "organizational_scope": "ستاد مرکزی",
+      "language": "fa",
+      "text": "ماده ۱: اصلاحیه و جایگزینی.\nاین بخشنامه جایگزین مقررات قبلی تسهیلات رفاهی می‌شود. از تاریخ 2025-03-21 دریافت وام مسکن مشروط به داشتن گواهی عدم بدهی و تایید کمیته رفاه است."
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "C01_DIRECT_ELIGIBLE",
+      "category": "direct_factual",
+      "language": "en",
+      "query": "Is a permanent headquarters employee with 5 years of service eligible for the housing allowance?",
+      "case_facts": {"service_years": 5, "employment_type": "permanent", "organizational_scope": "headquarters"},
+      "gold_answer_status": "SUPPORTED",
+      "gold_supporting_docs": ["DOC_HR_001"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": []
+    },
+    {
+      "case_id": "C02_HIDDEN_EXCEPTION",
+      "category": "hidden_restrictions_separate_doc",
+      "language": "en",
+      "query": "Is a contractual employee with 4 years of service eligible for the annual housing allowance?",
+      "case_facts": {"service_years": 4, "employment_type": "contractual", "organizational_scope": "headquarters"},
+      "gold_answer_status": "DEFEATED",
+      "gold_supporting_docs": ["DOC_HR_001"],
+      "gold_exception_docs": ["DOC_HR_002"],
+      "gold_counter_docs": ["DOC_HR_002"]
+    },
+    {
+      "case_id": "C03_SUPERSEDED_RULE",
+      "category": "superseded_rules",
+      "language": "en",
+      "query": "Can engineering staff still claim the 150 USD monthly remote equipment stipend in 2025?",
+      "case_facts": {"reference_date": "2025-06-01"},
+      "gold_answer_status": "DEFEATED",
+      "gold_supporting_docs": ["DOC_HR_003"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": ["DOC_HR_004"]
+    },
+    {
+      "case_id": "C04_TEMPORAL_EXPIRED",
+      "category": "temporal_validity",
+      "language": "en",
+      "query": "Was the 2024 Remote Work Policy active on 2025-05-10?",
+      "case_facts": {"reference_date": "2025-05-10"},
+      "gold_answer_status": "DEFEATED",
+      "gold_supporting_docs": ["DOC_HR_003"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": ["DOC_HR_004"]
+    },
+    {
+      "case_id": "C05_SCOPE_MISMATCH",
+      "category": "organizational_scope_mismatch",
+      "language": "en",
+      "query": "Is an employee based at headquarters eligible for the quarterly inter-city travel grant?",
+      "case_facts": {"organizational_scope": "headquarters"},
+      "gold_answer_status": "DEFEATED",
+      "gold_supporting_docs": ["DOC_HR_005"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": []
+    },
+    {
+      "case_id": "C06_MISSING_PREREQ",
+      "category": "missing_prerequisites",
+      "language": "en",
+      "query": "Is an employee eligible for the annual housing allowance?",
+      "case_facts": {},
+      "gold_answer_status": "SUPPORTED_WITH_CONDITIONS",
+      "gold_supporting_docs": ["DOC_HR_001"],
+      "gold_exception_docs": ["DOC_HR_002"],
+      "gold_counter_docs": []
+    },
+    {
+      "case_id": "C07_CONFLICTING_DOCS",
+      "category": "conflicting_documents",
+      "language": "en",
+      "query": "Are developers allowed to use encrypted USB drives on corporate laptops?",
+      "case_facts": {},
+      "gold_answer_status": "CONFLICTING_EVIDENCE",
+      "gold_supporting_docs": ["DOC_CONF_A"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": ["DOC_CONF_B"]
+    },
+    {
+      "case_id": "C08_INSUFFICIENT_EVIDENCE",
+      "category": "insufficient_evidence",
+      "language": "en",
+      "query": "What is the exact dental reimbursement cap for retired executives in 2026?",
+      "case_facts": {},
+      "gold_answer_status": "INSUFFICIENT_EVIDENCE",
+      "gold_supporting_docs": [],
+      "gold_exception_docs": [],
+      "gold_counter_docs": []
+    },
+    {
+      "case_id": "C09_FA_EXCEPTION",
+      "category": "explicit_exceptions_fa",
+      "language": "fa",
+      "query": "آیا کارمند قراردادی با ۶ سال سابقه خدمت واجد شرایط دریافت ۱۰ روز مرخصی تشویقی است؟",
+      "case_facts": {"service_years": 6, "employment_type": "قراردادی"},
+      "gold_answer_status": "DEFEATED",
+      "gold_supporting_docs": ["DOC_FA_001"],
+      "gold_exception_docs": ["DOC_FA_001"],
+      "gold_counter_docs": ["DOC_FA_001"]
+    },
+    {
+      "case_id": "C10_FA_AMENDMENT",
+      "category": "multi_hop_rule_dependencies_fa",
+      "language": "fa",
+      "query": "شرایط دریافت وام مسکن بر اساس اصلاحیه جدید چیست؟",
+      "case_facts": {},
+      "gold_answer_status": "SUPPORTED_WITH_CONDITIONS",
+      "gold_supporting_docs": ["DOC_FA_002"],
+      "gold_exception_docs": [],
+      "gold_counter_docs": []
+    }
+  ]
+}

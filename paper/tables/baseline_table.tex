@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\caption{Quantitative comparison on \texttt{sample\_bilingual\_v1} ($n=10$, seed $=42$, deterministic offline configuration). $\uparrow$ higher is better; $\downarrow$ lower is better.}
+\label{tab:main_results}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Method} & \textbf{Rec@8}$\uparrow$ & \textbf{Prec@8}$\uparrow$ & \textbf{AppAcc}$\uparrow$ & \textbf{FPR}$\downarrow$ & \textbf{AnsAcc}$\uparrow$ & \textbf{Calls} & \textbf{Lat (ms)} \\
+\midrule
+Naive RAG & 0.900 & 0.325 & 0.100 & 0.600 & 0.460 & 1.0 & 0.7 \\
+Hybrid RAG & 0.900 & 0.315 & 0.100 & 0.600 & 0.460 & 1.0 & 0.5 \\
+Hybrid + Rerank & 0.900 & 0.315 & 0.100 & 0.600 & 0.460 & 1.0 & 0.8 \\
+Self-RAG-inspired & 0.900 & 0.315 & 0.100 & 0.600 & 0.460 & 1.0 & 0.8 \\
+CRAG-inspired & 0.900 & 0.315 & 0.100 & 0.600 & 0.460 & 1.0 & 0.8 \\
+Standard Multi-Agent & 0.900 & 0.315 & 0.300 & 0.400 & 0.580 & 1.0 & 0.9 \\
+Multi-Agent Debate & 0.900 & 0.315 & 0.100 & 0.600 & 0.460 & 1.0 & 0.8 \\
+\midrule
+\textbf{EXACT-RAG} & \textbf{0.900} & 0.199 & \textbf{0.500} & \textbf{0.000} & \textbf{0.700} & 4.2 & 11.9 \\
+\bottomrule
+\end{tabular}
+\end{table*}

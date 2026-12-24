@@ -1,0 +1,5479 @@
+{
+  "dataset": "sample_bilingual_v1",
+  "seed": 42,
+  "num_cases": 10,
+  "methods": {
+    "naive_rag": {
+      "description": "Dense-only top-k retrieval + single-pass answer generation.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.325,
+          "ci_low": 0.2324,
+          "ci_high": 0.4176
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.325,
+          "ci_low": 0.225,
+          "ci_high": 0.4076
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.698,
+          "ci_low": 0.5735,
+          "ci_high": 0.8826
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 1.4,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.76,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.62,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.76,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.77,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.6,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.57,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.61,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.48,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.41,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "hybrid_rag": {
+      "description": "Dense + BM25 RRF fusion without reranking.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.523,
+          "ci_low": 0.486,
+          "ci_high": 0.565
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.68,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.5,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.51,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.46,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.47,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.53,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.5,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.55,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.57,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.46,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "hybrid_rerank": {
+      "description": "Dense + BM25 RRF + reranker without defeasibility obligations.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.78,
+          "ci_low": 0.748,
+          "ci_high": 0.8185
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.93,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.79,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.77,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.74,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.75,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.7,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.79,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.76,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.83,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.74,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 2.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "self_rag_inspired": {
+      "description": "Self-RAG-inspired reflection pass checking support of retrieved passages (no fine-tuned reflection tokens).",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.793,
+          "ci_low": 0.753,
+          "ci_high": 0.836
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 3.0,
+          "ci_low": 3.0,
+          "ci_high": 3.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.91,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.78,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.77,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.72,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.76,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.71,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.79,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.75,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.85,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.89,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "crag_inspired": {
+      "description": "CRAG-inspired retrieval quality check + query-rewrite fallback (no external web search).",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.761,
+          "ci_low": 0.733,
+          "ci_high": 0.7925
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 3.0,
+          "ci_low": 3.0,
+          "ci_high": 3.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.76,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.78,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.72,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.77,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.7,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.73,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.74,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.8,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.73,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "standard_multi_agent": {
+      "description": "Sequential Analyzer -> Retriever -> ApplicabilityVerifier -> Generator without Defeater Discovery or Exception Hunter.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.3,
+          "ci_low": 0.0,
+          "ci_high": 0.6
+        },
+        "false_positive_rate": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.58,
+          "ci_low": 0.4,
+          "ci_high": 0.76
+        },
+        "latency_ms": {
+          "mean": 0.928,
+          "ci_low": 0.869,
+          "ci_high": 1.004
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 3.0,
+          "ci_low": 3.0,
+          "ci_high": 3.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 1.25,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.95,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.92,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.89,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 0.86,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.85,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.84,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.98,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.86,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "multi_agent_debate": {
+      "description": "Two-round Pro/Con debate over the initially retrieved context without targeted corpus exception hunting.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.315,
+          "ci_low": 0.2274,
+          "ci_high": 0.4026
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.315,
+          "ci_low": 0.2174,
+          "ci_high": 0.395
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 0.825,
+          "ci_low": 0.765,
+          "ci_high": 0.8975
+        },
+        "tokens_per_query": {
+          "mean": 150.0,
+          "ci_low": 150.0,
+          "ci_high": 150.0
+        },
+        "retrieval_calls": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "agent_executions": {
+          "mean": 3.0,
+          "ci_low": 3.0,
+          "ci_high": 3.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0001,
+          "ci_low": 0.0001,
+          "ci_high": 0.0001
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 1.0,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 1.01,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.86,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.74,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.75,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.5,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.5,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.71,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.4,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.74,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.89,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.83,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 0.72,
+            "tokens_per_query": 150.0,
+            "retrieval_calls": 1.0,
+            "agent_executions": 3.0,
+            "estimated_cost_usd": 7.5e-05
+          }
+        }
+      ]
+    },
+    "exact_rag": {
+      "description": "Full EXACT-RAG with Defeasibility-Obligation Controller.",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.5,
+          "ci_low": 0.2,
+          "ci_high": 0.8
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.125,
+          "ci_low": 0.1,
+          "ci_high": 0.1583
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.6,
+          "ci_low": 0.55,
+          "ci_high": 0.65
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.1883,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.7,
+          "ci_low": 0.52,
+          "ci_high": 0.88
+        },
+        "latency_ms": {
+          "mean": 11.855,
+          "ci_low": 10.4754,
+          "ci_high": 13.2573
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 4.2,
+          "ci_low": 4.0,
+          "ci_high": 4.5
+        },
+        "agent_executions": {
+          "mean": 14.6,
+          "ci_low": 13.4,
+          "ci_high": 15.8
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 17.57,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 11.44,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 10.7,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 8.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 10.71,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.53,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "DEFEATED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 10.64,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "DEFEATED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.49,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 14.03,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.56,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_defeater": {
+      "description": "ablation_no_defeater",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.1,
+          "ci_low": 0.0,
+          "ci_high": 0.3
+        },
+        "false_positive_rate": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.185,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.46,
+          "ci_low": 0.4,
+          "ci_high": 0.58
+        },
+        "latency_ms": {
+          "mean": 4.844,
+          "ci_low": 4.2785,
+          "ci_high": 5.4538
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0
+        },
+        "agent_executions": {
+          "mean": 5.0,
+          "ci_low": 5.0,
+          "ci_high": 5.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 5.52,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 5.19,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 6.93,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 4.08,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 4.84,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 5.02,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 3.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 3.89,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 1.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 5.45,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "SUPPORTED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.0,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 3.64,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 5.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_exception_hunter": {
+      "description": "ablation_no_exception_hunter",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.7,
+          "ci_low": 0.4,
+          "ci_high": 1.0
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.2,
+          "ci_low": 0.1,
+          "ci_high": 0.3
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.5,
+          "ci_low": 0.5,
+          "ci_high": 0.5
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.185,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.76,
+          "ci_low": 0.58,
+          "ci_high": 0.94
+        },
+        "latency_ms": {
+          "mean": 9.405,
+          "ci_low": 9.0213,
+          "ci_high": 9.7236
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 2.0,
+          "ci_low": 2.0,
+          "ci_high": 2.0
+        },
+        "agent_executions": {
+          "mean": 17.0,
+          "ci_low": 17.0,
+          "ci_high": 17.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.3333,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.73,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.5,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.47,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.85,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 8.1,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.3333,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.47,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.27,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "INSUFFICIENT_EVIDENCE",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 8.94,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "INSUFFICIENT_EVIDENCE",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.18,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.3333,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.93,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "INSUFFICIENT_EVIDENCE",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 10.11,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 2.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_applicability": {
+      "description": "ablation_no_applicability",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.5,
+          "ci_low": 0.2,
+          "ci_high": 0.8
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.1,
+          "ci_low": 0.0833,
+          "ci_high": 0.125
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.6334,
+          "ci_low": 0.5834,
+          "ci_high": 0.6667
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.1883,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.7,
+          "ci_low": 0.52,
+          "ci_high": 0.88
+        },
+        "latency_ms": {
+          "mean": 10.816,
+          "ci_low": 9.8594,
+          "ci_high": 11.8236
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 4.2,
+          "ci_low": 4.0,
+          "ci_high": 4.5
+        },
+        "agent_executions": {
+          "mean": 13.8,
+          "ci_low": 13.0,
+          "ci_high": 14.81
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.75,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 8.99,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 11.13,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 10.48,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 10.59,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 11.13,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "DEFEATED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.39,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "DEFEATED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 9.97,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 14.84,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 11.89,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_counterexample": {
+      "description": "ablation_no_counterexample",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.5,
+          "ci_low": 0.2,
+          "ci_high": 0.8
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.125,
+          "ci_low": 0.1,
+          "ci_high": 0.1583
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.6,
+          "ci_low": 0.55,
+          "ci_high": 0.65
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.1883,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.7,
+          "ci_low": 0.52,
+          "ci_high": 0.88
+        },
+        "latency_ms": {
+          "mean": 10.858,
+          "ci_low": 9.6849,
+          "ci_high": 11.8567
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 4.2,
+          "ci_low": 4.0,
+          "ci_high": 4.5
+        },
+        "agent_executions": {
+          "mean": 14.6,
+          "ci_low": 13.4,
+          "ci_high": 15.8
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 10.48,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 11.03,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 8.59,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.65,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 12.03,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 11.77,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "DEFEATED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 10.04,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "DEFEATED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 8.19,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 14.1,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.7,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_precedence": {
+      "description": "ablation_no_precedence",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.5,
+          "ci_low": 0.2,
+          "ci_high": 0.8
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.125,
+          "ci_low": 0.1,
+          "ci_high": 0.1583
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.6,
+          "ci_low": 0.55,
+          "ci_high": 0.65
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.1883,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.7,
+          "ci_low": 0.52,
+          "ci_high": 0.88
+        },
+        "latency_ms": {
+          "mean": 11.451,
+          "ci_low": 10.6679,
+          "ci_high": 12.2968
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 4.2,
+          "ci_low": 4.0,
+          "ci_high": 4.5
+        },
+        "agent_executions": {
+          "mean": 14.6,
+          "ci_low": 13.4,
+          "ci_high": 15.8
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 11.63,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.91,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 10.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 9.96,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 11.58,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.27,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "DEFEATED",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 11.1,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "DEFEATED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.6667,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 10.38,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 13.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 14.41,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.1667,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.39,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 5.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    },
+    "ablation_no_risk_priority": {
+      "description": "ablation_no_risk_priority",
+      "summary": {
+        "recall_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "precision_at_k": {
+          "mean": 0.1988,
+          "ci_low": 0.1417,
+          "ci_high": 0.2548
+        },
+        "mrr": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "ndcg_at_k": {
+          "mean": 0.9,
+          "ci_low": 0.7,
+          "ci_high": 1.0
+        },
+        "exception_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "exception_precision": {
+          "mean": 0.4,
+          "ci_low": 0.1,
+          "ci_high": 0.7
+        },
+        "counterevidence_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "applicability_accuracy": {
+          "mean": 0.6,
+          "ci_low": 0.3,
+          "ci_high": 0.9
+        },
+        "false_positive_rate": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "defeasibility_resolution_rate": {
+          "mean": 0.2667,
+          "ci_low": 0.2167,
+          "ci_high": 0.3167
+        },
+        "unresolved_obligation_rate": {
+          "mean": 0.525,
+          "ci_low": 0.5,
+          "ci_high": 0.575
+        },
+        "citation_precision": {
+          "mean": 0.2683,
+          "ci_low": 0.1883,
+          "ci_high": 0.3333
+        },
+        "citation_recall": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "faithfulness": {
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "answer_accuracy": {
+          "mean": 0.76,
+          "ci_low": 0.58,
+          "ci_high": 0.94
+        },
+        "latency_ms": {
+          "mean": 20.058,
+          "ci_low": 12.6674,
+          "ci_high": 33.3607
+        },
+        "tokens_per_query": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "retrieval_calls": {
+          "mean": 6.0,
+          "ci_low": 5.5,
+          "ci_high": 6.5
+        },
+        "agent_executions": {
+          "mean": 16.4,
+          "ci_low": 15.2,
+          "ci_high": 17.0
+        },
+        "estimated_cost_usd": {
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "cases": [
+        {
+          "case_id": "C01_DIRECT_ELIGIBLE",
+          "category": "direct_factual",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 15.24,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C02_HIDDEN_EXCEPTION",
+          "category": "hidden_restrictions_separate_doc",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 13.88,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C03_SUPERSEDED_RULE",
+          "category": "superseded_rules",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 14.01,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C04_TEMPORAL_EXPIRED",
+          "category": "temporal_validity",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 13.91,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C05_SCOPE_MISMATCH",
+          "category": "organizational_scope_mismatch",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.4167,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.2,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 77.91,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C06_MISSING_PREREQ",
+          "category": "missing_prerequisites",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.2857,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.4,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 15.78,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C07_CONFLICTING_DOCS",
+          "category": "conflicting_documents",
+          "predicted_status": "CONFLICTING_EVIDENCE",
+          "gold_status": "CONFLICTING_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.25,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.0833,
+            "unresolved_obligation_rate": 0.75,
+            "citation_precision": 0.3333,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 8.36,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 4.0,
+            "agent_executions": 11.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C08_INSUFFICIENT_EVIDENCE",
+          "category": "insufficient_evidence",
+          "predicted_status": "DEFEATED",
+          "gold_status": "INSUFFICIENT_EVIDENCE",
+          "metrics": {
+            "recall_at_k": 0.0,
+            "precision_at_k": 0.0,
+            "mrr": 0.0,
+            "ndcg_at_k": 0.0,
+            "exception_recall": 1.0,
+            "exception_precision": 1.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.25,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.0,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 12.11,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 6.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C09_FA_EXCEPTION",
+          "category": "explicit_exceptions_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "DEFEATED",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1667,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 1.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.3333,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.25,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 1.0,
+            "latency_ms": 15.07,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 7.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        },
+        {
+          "case_id": "C10_FA_AMENDMENT",
+          "category": "multi_hop_rule_dependencies_fa",
+          "predicted_status": "DEFEATED",
+          "gold_status": "SUPPORTED_WITH_CONDITIONS",
+          "metrics": {
+            "recall_at_k": 1.0,
+            "precision_at_k": 0.1429,
+            "mrr": 1.0,
+            "ndcg_at_k": 1.0,
+            "exception_recall": 1.0,
+            "exception_precision": 0.0,
+            "counterevidence_recall": 1.0,
+            "applicability_accuracy": 0.0,
+            "false_positive_rate": 0.0,
+            "defeasibility_resolution_rate": 0.3333,
+            "unresolved_obligation_rate": 0.5,
+            "citation_precision": 0.1667,
+            "citation_recall": 1.0,
+            "faithfulness": 1.0,
+            "answer_accuracy": 0.4,
+            "latency_ms": 14.31,
+            "tokens_per_query": 0.0,
+            "retrieval_calls": 7.0,
+            "agent_executions": 17.0,
+            "estimated_cost_usd": 0.0
+          }
+        }
+      ]
+    }
+  },
+  "statistical_tests_applicability_accuracy": {
+    "exact_rag_vs_naive_rag": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_hybrid_rag": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_hybrid_rerank": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_self_rag_inspired": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_crag_inspired": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_standard_multi_agent": {
+      "p_value_ttest": 0.34344,
+      "p_value_wilcoxon": 0.625
+    },
+    "exact_rag_vs_multi_agent_debate": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_ablation_no_defeater": {
+      "p_value_ttest": 0.10389,
+      "p_value_wilcoxon": 0.21875
+    },
+    "exact_rag_vs_ablation_no_exception_hunter": {
+      "p_value_ttest": 0.34344,
+      "p_value_wilcoxon": 1.0
+    },
+    "exact_rag_vs_ablation_no_applicability": {
+      "p_value_ttest": 1.0,
+      "p_value_wilcoxon": 1.0
+    },
+    "exact_rag_vs_ablation_no_counterexample": {
+      "p_value_ttest": 1.0,
+      "p_value_wilcoxon": 1.0
+    },
+    "exact_rag_vs_ablation_no_precedence": {
+      "p_value_ttest": 1.0,
+      "p_value_wilcoxon": 1.0
+    },
+    "exact_rag_vs_ablation_no_risk_priority": {
+      "p_value_ttest": 0.34344,
+      "p_value_wilcoxon": 1.0
+    }
+  }
+}

@@ -1,0 +1,191 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage[margin=0.8in]{geometry}
+
+\title{\textbf{EXACT-RAG: Exception-Aware Multi-Agent Retrieval-Augmented Generation Through Defeasibility-Driven Evidence Acquisition}}
+
+\author{EXACT-RAG Research Engineering Team}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Conventional Retrieval-Augmented Generation (RAG) systems optimize retrieval for topical and semantic relevance to a user query. In rule-governed domains such as organizational policy, compliance, and legal reasoning, high-confidence retrieved passages frequently state a general (\textit{prima facie}) rule while omitting separate exceptions, restrictive clauses, temporal expirations, organizational scope limits, or superseding amendments. We present \textbf{EXACT-RAG}, an exception-aware multi-agent RAG framework built around \textit{defeasibility-driven evidence acquisition}. Rather than terminating retrieval once relevant rules are found, EXACT-RAG's Defeater Discovery Agent transforms candidate rules into structured \textit{Defeasibility Obligations} across an eight-category taxonomy. A central \textit{Defeasibility-Obligation Controller} ranks unresolved obligations via a risk-aware priority function $\text{Priority}(O_i) = (\text{Risk}(O_i) \times \text{ExpectedInformationGain}(O_i)) / \text{RetrievalCost}(O_i)$, dispatches specialized verification agents (Exception Hunter, Applicability Verifier, Counterexample Agent, and Precedence Resolver) within a stateful LangGraph workflow, and halts under an explicit budget- and risk-aware stopping policy. We implement the complete system with structure-aware bilingual (English and Persian) ingestion, hybrid Qdrant + BM25 retrieval, and an auditable evidence repository. On a reproducible bilingual benchmark (\texttt{sample\_bilingual\_v1}, $n=10$ across 10 defeasibility categories) executed in deterministic offline mode, EXACT-RAG reduces the False Positive Answer Rate from $0.600$ (Naive, Hybrid, Hybrid+Rerank, Self-RAG-inspired, CRAG-inspired, and Multi-Agent Debate baselines) and $0.400$ (Standard Multi-Agent) to $0.000$, while improving Applicability Accuracy from $0.100$--$0.300$ to $0.500$ and Answer Accuracy from $0.460$--$0.580$ to $0.700$ ($p = 0.104$ paired $t$-test; $p = 0.219$ Wilcoxon, reflecting the small initial sample). Ablation confirms that removing Defeater Discovery collapses Applicability Accuracy to $0.100$ and restores a $0.600$ false-positive rate.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Retrieval-Augmented Generation, Agentic RAG, Multi-Agent Systems, Evidence Acquisition, Defeasible Reasoning, Exception Detection, Counterevidence Retrieval, Information Retrieval.
+
+\section{Introduction}
+Large Language Models (LLMs) have demonstrated strong capabilities across natural language understanding and generation, yet they remain prone to unsupported generation when answering questions requiring up-to-date, domain-specific, or normative knowledge. Retrieval-Augmented Generation (RAG) mitigates this limitation by grounding generation in external corpora \cite{lewis2020retrieval}. However, both conventional single-pass RAG pipelines and recent reflective or multi-agent extensions share a structural blind spot: they equate \textit{semantic relevance} with \textit{evidential validity}.
+
+In policy, regulatory, and compliance corpora, normative statements are inherently \textit{defeasible} \cite{pollock1987defeasible,prakken2015law}. A general eligibility rule (e.g., ``Employees with at least 3 years of service are eligible for the housing allowance'') is only \textit{prima facie} valid. Its applicability to a concrete case can be defeated by an exclusion clause in an addendum, an expired effective date, an organizational scope mismatch, a missing prerequisite, or a superseding amendment. Because exceptions and amendments often use different terminology or reside in separate documents, relevance-oriented retrievers frequently rank the general rule highly and stop without surfacing the defeater.
+
+To address this gap, we introduce \textbf{EXACT-RAG}, a modular multi-agent RAG framework that treats evidence acquisition as an explicit \textit{defeasibility verification} problem. Our implemented contributions are:
+\begin{enumerate}
+    \item \textbf{Defeasibility-Obligation Controller:} An algorithmic controller that converts retrieved rules into typed obligations, ranks them using a risk-aware priority formulation, tracks an auditable six-state lifecycle, and enforces budget- and risk-aware stopping criteria.
+    \item \textbf{Differentiated Multi-Agent LangGraph Architecture:} Eight specialized agents with strict Pydantic schemas, untrusted-data isolation, and query deduplication.
+    \item \textbf{Bilingual Structure-Aware Pipeline:} English and Persian (Farsi) parsing, structure-aware chunking with exact character-offset provenance, rule extraction, and Qdrant + BM25 hybrid retrieval.
+    \item \textbf{Reproducible Benchmark \& Ablation Suite:} Open-source implementation of eight baselines, seven ablation configurations, task-specific defeasibility metrics, and paired statistical tests.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{Retrieval-Augmented Generation and Hybrid Retrieval}
+Lewis et al. \cite{lewis2020retrieval} formalized RAG by combining parametric sequence-to-sequence models with dense non-parametric retrieval. Sparse lexical frameworks such as Okapi BM25 \cite{robertson2009probabilistic} remain complementary for exact terminology, statutory identifiers, and rare entities. Multilingual unified representations such as BGE-M3 \cite{chen2024bgem3} combine dense, sparse, and multi-vector retrieval across 100+ languages. While hybrid fusion and cross-encoder reranking improve topical Recall@$K$, they do not model whether retrieved passages defeat one another.
+
+\subsection{Reflective, Corrective, and Adaptive RAG}
+\textbf{Self-RAG} \cite{asai2024selfrag} trains an LLM to emit reflection tokens (\texttt{Retrieve}, \texttt{ISREL}, \texttt{ISSUP}, \texttt{ISUSE}) to verify whether generated claims are supported by retrieved passages. \textbf{Corrective RAG (CRAG)} \cite{yan2024corrective} introduces a retrieval evaluator that classifies documents as \textit{Correct}, \textit{Incorrect}, or \textit{Ambiguous}, triggering web search when retrieval quality is low. \textbf{Adaptive-RAG} \cite{jeong2024adaptive} routes queries between no-retrieval, single-step, and iterative pipelines based on predicted query complexity. \textbf{FLARE} \cite{jiang2023flare} triggers active retrieval mid-generation when token probabilities drop below a threshold. Crucially, all four approaches are triggered by \textit{low confidence or low relevance}; when a general rule matches the query with high confidence, they accept it without hunting for hidden exceptions.
+
+\subsection{Multi-Agent, Graph-Based, and Defeasible Reasoning}
+\textbf{GraphRAG} \cite{edge2024graphrag} constructs hierarchical entity-community summaries for global query-focused summarization rather than rule-level exception checking. \textbf{Multi-Agent Debate} \cite{du2024multiagent} improves factuality by having LLM instances critique one another's reasoning over rounds, but without targeted corpus acquisition, debate agents cannot discover unretrieved exceptions. In AI and Law, \textbf{Pollock} \cite{pollock1987defeasible} distinguished \textit{rebutting} and \textit{undercutting} defeaters, and \textbf{Prakken and Sartor} \cite{prakken2015law} reviewed structured argumentation over legal rules. EXACT-RAG bridges defeasible reasoning with modern RAG by operationalizing defeaters as corpus-grounded retrieval obligations. Table~\ref{tab:related_work} summarizes these distinctions.
+
+\begin{table*}[t]
+\centering
+\caption{Methodological comparison between EXACT-RAG and closest existing RAG paradigms.}
+\label{tab:related_work}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Framework} & \textbf{Trigger for Extra Retrieval} & \textbf{Exception Hunting} & \textbf{Conflict Policy} & \textbf{Uncertainty / Budget} \\
+\midrule
+Hybrid + Rerank \cite{lewis2020retrieval,robertson2009probabilistic} & None (single-pass) & Passive & Implicit in LLM & Fixed top-$k$ \\
+Self-RAG \cite{asai2024selfrag} & \texttt{Retrieve} / low \texttt{ISSUP} & Passive & Implicit in LLM & Reflection threshold \\
+CRAG \cite{yan2024corrective} & Low retrieval evaluator score & None (web fallback) & Decompose-recompose & Single repair pass \\
+Adaptive-RAG \cite{jeong2024adaptive} & Query complexity classifier & None & Implicit in LLM & Depth routing \\
+FLARE \cite{jiang2023flare} & Low token probability & Passive & Implicit in LLM & Token threshold \\
+Multi-Agent Debate \cite{du2024multiagent} & None (fixed context) & Ungrounded critique & Majority / consensus & Fixed debate rounds \\
+\textbf{EXACT-RAG (Ours)} & \textbf{Every candidate rule} & \textbf{Targeted corpus hunt} & \textbf{Explicit Precedence} & \textbf{Risk $\times$ EIG / Cost + Stop} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\section{Problem Formulation}
+Let $q$ denote a user query accompanied by optional explicit case facts $F_q$ and temporal constraints $T_q$, and let $\mathcal{D} = \{d_1, \dots, d_N\}$ be a corpus of structured document chunks with metadata $M(d_j)$ and character spans $[s_j, e_j]$.
+
+\textbf{Semantic Relevance vs. Evidential Validity.} A retrieval score $\text{rel}(q, d_j) \in [0, 1]$ measures topical alignment, whereas \textit{evidential validity} $V(r, F_q, \mathcal{D}) \in \{\text{SUPPORTED}, \text{SUPPORTED\_WITH\_CONDITIONS}, \text{DEFEATED}, \text{INSUFFICIENT\_EVIDENCE}, \text{CONFLICTING\_EVIDENCE}\}$ determines whether a candidate rule $r$ extracted from $\mathcal{D}$ remains valid under $F_q$ when all discoverable defeaters in $\mathcal{D}$ are accounted for.
+
+\textbf{Defeasibility Obligations.} Given candidate rules $\mathcal{R}_0$ retrieved for $q$, we define a set of obligations $\mathcal{O} = \{O_1, \dots, O_m\}$, where each obligation is a tuple:
+\begin{equation}
+O_i = \langle \text{id}_i, r_i, \tau_i, \text{intent}_i, \rho_i, g_i, c_i, \sigma_i, E_i, H_i \rangle
+\end{equation}
+Here $r_i \in \mathcal{R}_0$ is the target rule; $\tau_i \in \mathcal{T}$ is one of eight obligation types (\texttt{EXCEPTION\_EXISTS}, \texttt{APPLICABILITY\_RESTRICTED}, \texttt{TEMPORAL\_INVALIDITY}, \texttt{SUPERSEDED\_RULE}, \texttt{CONTRADICTORY\_EVIDENCE}, \texttt{MISSING\_PREREQUISITE}, \texttt{SCOPE\_MISMATCH}, \texttt{AUTHORITY\_CONFLICT}); $\rho_i \in [0,1]$ is estimated risk; $g_i \in [0,1]$ is expected information gain; $c_i \in [0.1,1]$ is retrieval cost; $\sigma_i \in \{\text{UNRESOLVED}, \text{SEARCHING}, \text{SUPPORTED}, \text{DEFEATED}, \text{INCONCLUSIVE}, \text{NOT\_APPLICABLE}\}$ is the current state; $E_i$ is linked evidence; and $H_i$ is the append-only transition history.
+
+\textbf{Budget-Constrained Optimization.} Under resource budget $B = (I_{\max}, R_{\max}, K_{\max}, T_{\max})$ bounding controller iterations, retrieval calls, LLM tokens, and wall-clock seconds, EXACT-RAG seeks a sequence of obligation selections $(O^{(1)}, \dots, O^{(t)})$ that minimizes residual unresolved risk $\sum_{O \in \mathcal{O}_{\text{unres}}} \rho(O)$ subject to budget $B$.
+
+\section{Proposed Method: EXACT-RAG}
+\subsection{Overall Architecture}
+Figure~\ref{fig:architecture} illustrates the EXACT-RAG architecture implemented as a stateful LangGraph \texttt{StateGraph}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/architecture_diagram.png}
+\caption{EXACT-RAG system architecture and Defeasibility-Obligation Controller loop.}
+\label{fig:architecture}
+\end{figure*}
+
+\subsection{Agent Responsibilities}
+\begin{enumerate}
+    \item \textbf{Query \& Case Analyzer:} Extracts language ($en$/$fa$), entities, numeric/categorical conditions $F_q$, temporal constraints $T_q$, and missing information without assuming missing facts are satisfied.
+    \item \textbf{Rule Retrieval Agent:} Executes hybrid dense + sparse retrieval with access-scope filtering and reranking, returning bounded candidate rules $\mathcal{R}_0$.
+    \item \textbf{Defeater Discovery Agent:} Generates up to $m_{\max}=4$ typed obligations per rule using the eight-type taxonomy.
+    \item \textbf{Exception Hunter:} Formulates targeted exclusion queries (e.g., \textit{except, unless, excluded, تبصره, مستثنی}) distinct from the initial semantic query, deduplicated against \texttt{executed\_queries}.
+    \item \textbf{Applicability Verifier:} Deterministically compares rule conditions, exceptions, effective dates, and organizational scope against $F_q$, returning \texttt{APPLICABLE}, \texttt{NOT\_APPLICABLE}, \texttt{PARTIALLY\_APPLICABLE}, or \texttt{UNKNOWN}.
+    \item \textbf{Counterexample Agent:} Hunts for grounded contradictory clauses (\textit{notwithstanding, repealed, لغو, برخلاف}) in the corpus.
+    \item \textbf{Precedence Resolver:} Evaluates explicit supersession statements, rule specificity, and explicit effective dates; returns \texttt{resolved=False} when provenance is insufficient.
+    \item \textbf{Grounded Answer Generator:} Synthesizes the final answer, status, exceptions, unresolved uncertainties, and exact span citations.
+\end{enumerate}
+
+\subsection{Risk-Aware Prioritization and Dynamic Stopping}
+At each iteration, unresolved obligations are scored by:
+\begin{equation}
+\text{Priority}(O_i) = \frac{\rho_i \times g_i \times (1 + 0.5 \, |Q_i|)^{-1}}{\max(0.1, c_i)}
+\end{equation}
+where $|Q_i|$ is the number of queries already executed for $O_i$, penalizing repeated searches. Note that $\rho_i, g_i, c_i$ are normalized heuristic estimates, not calibrated probabilities; all components are logged for future learned scoring.
+
+Algorithm~\ref{alg:controller} summarizes the controller loop. The stopping policy halts if: (1) any budget limit ($I_{\max}, R_{\max}, K_{\max}, T_{\max}$) is reached; (2) an irreconcilable precedence conflict is detected; (3) no \texttt{UNRESOLVED} obligations remain; (4) three consecutive rounds yield zero new evidence; or (5) no critical obligation ($\rho_i \ge \theta_{\text{crit}} = 0.65$) remains and total unresolved risk is below $\theta_{\text{risk}} = 0.35$.
+
+\begin{algorithm}[t]
+\caption{Defeasibility-Obligation Controller Loop}
+\label{alg:controller}
+\begin{algorithmic}[1]
+\REQUIRE Query $q$, Case facts $F_q$, Budget $B$
+\STATE $F_q \leftarrow \text{QueryAnalyzer}(q, F_q)$
+\STATE $\mathcal{R}_0, E \leftarrow \text{RuleRetrieval}(q, F_q)$
+\STATE $\mathcal{O} \leftarrow \text{DefeaterDiscovery}(\mathcal{R}_0, F_q)$
+\WHILE{$\neg \text{StoppingPolicy}(\mathcal{O}, B)$}
+    \STATE $O^* \leftarrow \arg\max_{O \in \mathcal{O}_{\text{UNRES}}} \text{Priority}(O)$
+    \STATE Transition $O^* \leftarrow \text{SEARCHING}$
+    \STATE Dispatch agent by $\tau(O^*)$ using deduplicated queries
+    \STATE Update $E$, $O^*$ state, and budget counters
+\ENDWHILE
+\RETURN $\text{AnswerGenerator}(q, E, \mathcal{O}, \text{budget\_exhausted})$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Complexity Analysis.} Each controller iteration executes at most $2$ bounded hybrid retrieval calls, yielding $O(I_{\max} \cdot (k \log |\mathcal{D}|))$ retrieval complexity and $O(I_{\max})$ agent transitions, strictly bounded by $B$.
+
+\section{Experimental Setup}
+Experiments were executed on Windows (Python 3.13.17, FastAPI 0.168.3, LangGraph 1.3.5, Pydantic 2.14.4, Qdrant Client 1.20.1 in-memory mode, \texttt{rank-bm25} 0.2.2, SQLAlchemy 2.1.10, SciPy 1.18.1). To guarantee deterministic, zero-cost, offline reproducibility of the retrieval and control-flow mechanics, the benchmark ran with \texttt{llm\_provider="mock"}, \texttt{embedding\_provider="local\_tfidf"} (384-dim bilingual word + character-trigram feature hashing), and \texttt{reranker\_provider="heuristic\_overlap"}, with fixed random seed $42$ and controller budget $I_{\max}=6$, $R_{\max}=18$, $\theta_{\text{crit}}=0.65$, $\theta_{\text{risk}}=0.35$.
+
+\section{Datasets and Benchmark Construction}
+We constructed \texttt{sample\_bilingual\_v1}, a curated synthetic benchmark comprising $9$ policy/addendum/amendment documents ($7$ English, $2$ Persian) and $10$ test cases spanning $10$ scenarios: direct factual eligibility, hidden exception in a separate document, superseded rule, expired temporal validity, organizational scope mismatch, missing prerequisites, conflicting guidelines, insufficient evidence, Persian explicit exception, and Persian amendment dependencies. Each case is annotated with \texttt{case\_facts}, \texttt{gold\_answer\_status}, \texttt{gold\_supporting\_docs}, \texttt{gold\_exception\_docs}, and \texttt{gold\_counter\_docs}.
+
+\section{Baselines and Comparative Evaluation}
+We compare EXACT-RAG against seven baselines implemented in \texttt{app/evaluation/baselines.py} over the identical corpus and retriever: (1) \textbf{Naive RAG} (dense-only top-5); (2) \textbf{Hybrid RAG} (dense + BM25 RRF); (3) \textbf{Hybrid + Rerank}; (4) \textbf{Self-RAG-inspired} (reflects on reranker support score; does not use fine-tuned reflection tokens); (5) \textbf{CRAG-inspired} (triggers query-rewrite fallback on low reranker score; no external web search); (6) \textbf{Standard Multi-Agent} (Analyzer $\to$ Retriever $\to$ Applicability Verifier $\to$ Generator without Defeater Discovery); and (7) \textbf{Multi-Agent Debate} (simulated 2-round debate overhead over initial context).
+
+\section{Evaluation Metrics}
+We report standard retrieval metrics (\textbf{Recall@8}, \textbf{Precision@8}, \textbf{MRR}, \textbf{nDCG@8}), answer metrics (\textbf{Citation Precision}, \textbf{Citation Recall}, \textbf{Faithfulness}, and \textbf{Answer Accuracy} $= 0.6 \cdot \text{AppAcc} + 0.4 \cdot \text{CitRec}$), efficiency metrics (\textbf{Latency}, \textbf{Retrieval Calls}, \textbf{Agent Executions}), and task-specific defeasibility metrics:
+\begin{itemize}
+    \item \textbf{Applicability Accuracy (AppAcc):} Exact match between predicted \texttt{verification\_status} and \texttt{gold\_answer\_status}.
+    \item \textbf{False Positive Rate (FPR):} Fraction of \texttt{DEFEATED} or \texttt{INSUFFICIENT\_EVIDENCE} gold cases falsely predicted as \texttt{SUPPORTED}.
+    \item \textbf{Exception / Counterevidence Recall:} Fraction of gold exception/counterevidence documents retrieved.
+    \item \textbf{Defeasibility Resolution Rate (DefResRate):} Fraction of obligations reaching \texttt{SUPPORTED}, \texttt{DEFEATED}, or \texttt{NOT\_APPLICABLE}.
+    \item \textbf{Unresolved Obligation Rate (UnresRate):} Fraction remaining \texttt{UNRESOLVED} at termination.
+\end{itemize}
+
+\section{Experimental Results}
+Table~\ref{tab:main_results} and Figure~\ref{fig:baselines} present the measured results on \texttt{sample\_bilingual\_v1}.
+
+\input{tables/baseline_table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/baseline_comparison.png}
+\caption{Comparison of Applicability Accuracy, Answer Accuracy, and False Positive Rate across all eight methods on \texttt{sample\_bilingual\_v1} ($n=10$).}
+\label{fig:baselines}
+\end{figure*}
+
+All seven baselines achieve high initial Recall@8 ($0.900$), yet single-pass and debate baselines suffer a $0.600$ False Positive Rate and only $0.100$ Applicability Accuracy because they output \texttt{SUPPORTED} whenever topically relevant rules appear. Standard Multi-Agent improves AppAcc to $0.300$ (FPR $0.400$) by checking explicit conditions on the top rule, but misses separate-document exceptions and conflicts. \textbf{EXACT-RAG} eliminates false positives completely ($\text{FPR} = 0.000$), achieving $0.500$ AppAcc and $0.700$ Answer Accuracy at the cost of $4.2$ retrieval calls and $11.9\text{ ms}$ latency. Because $n=10$, paired statistical tests against Naive RAG do not reach $p<0.05$ ($p = 0.10389$ paired $t$-test; $p = 0.21875$ Wilcoxon). Precision@8 drops from $0.325$ to $0.199$ because additional targeted queries retrieve broader context.
+
+\section{Ablation Study}
+Table~\ref{tab:ablation_results} and Figure~\ref{fig:ablations} report component ablations.
+
+\input{tables/ablation_table.tex}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/ablation_study.png}
+\caption{Ablation impact on (a) Applicability Accuracy and FPR, and (b) Latency and Retrieval Calls.}
+\label{fig:ablations}
+\end{figure*}
+
+Removing \textbf{Defeater Discovery} causes AppAcc to collapse from $0.500$ to $0.100$ and FPR to jump back to $0.600$, confirming that obligation generation is the core driver of reliability. Unexpectedly, \texttt{w/o Exception Hunter} and \texttt{w/o Risk Prioritization (FIFO)} both achieved $0.600$ AppAcc on this 10-case benchmark. Inspection reveals two causes: (1) FIFO executed more retrieval calls ($6.0$ vs $4.2$) and nearly double the latency ($20.1\text{ ms}$ vs $11.9\text{ ms}$), resolving $0.267$ vs $0.125$ of obligations; and (2) disabling Exception Hunter routed those slots to Applicability Verifier, which caught a scope mismatch earlier within the $I_{\max}=6$ budget.
+
+\section{Further Analysis and Discussion}
+Our experiments highlight three key insights. First, high Recall@8 ($0.900$) does not prevent high FPR ($0.600$) when generation lacks defeasibility verification. Second, under tight iteration budgets ($I_{\max}=6$) with $3$ candidate rules generating up to $12$ obligations, $60\%$ of obligations remain \texttt{UNRESOLVED} at termination; when critical obligations remain unresolved, EXACT-RAG's conservative status assignment prevents false positives ($\text{FPR}=0.000$) at the expense of predicting \texttt{INSUFFICIENT\_EVIDENCE} on some answerable cases. Third, risk-aware prioritization nearly halves latency ($11.9\text{ ms}$ vs $20.1\text{ ms}$) compared to FIFO, though tuning $I_{\max}$ and heuristic weights is needed for maximum AppAcc.
+
+\section{Limitations}
+\textbf{Implementation Limitations:} (1) Benchmark results reported here used deterministic offline components (\texttt{mock} LLM and feature-hashing embeddings) rather than live neural LLMs and \texttt{BAAI/bge-m3}; (2) \texttt{sample\_bilingual\_v1} is a small synthetic dataset ($n=10$), limiting statistical power ($p > 0.05$); (3) deterministic rule extraction may miss implicit or complex multi-clause exceptions. \textbf{Conceptual Limitations:} (4) Absence of retrieved exceptions never proves no exception exists in an incomplete corpus; (5) conflicting documents without explicit date or authority metadata remain fundamentally unresolvable without human adjudication.
+
+\section{Conclusion and Future Work}
+We presented EXACT-RAG, a LangGraph-based multi-agent RAG framework centered on defeasibility-driven evidence acquisition. Across a bilingual English/Persian benchmark, EXACT-RAG reduced False Positive Answer Rate from $0.600$ to $0.000$ and improved Answer Accuracy from $0.460$ to $0.700$ over single-pass and debate baselines. Future work will evaluate EXACT-RAG with live open-weight LLMs (Ollama/vLLM) and \texttt{BGE-M3} on a 100+ case human-annotated legal/policy benchmark, and train learned obligation-prioritization policies from logged execution traces.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
